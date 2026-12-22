@@ -55,7 +55,7 @@ export default function About() {
                 </dd>
                 <dd className="text-ink-muted">{currentDegree.institution}</dd>
                 <dd className="font-mono text-xs text-forest pt-1">
-                  {currentDegree.period} &middot; {currentDegree.score}
+                  {currentDegree.period}
                 </dd>
               </dl>
             </Reveal>

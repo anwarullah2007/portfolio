@@ -81,11 +81,12 @@ export default function Activity() {
         </Reveal>
 
         {/* Asymmetric Editorial Activity Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* GitHub Contributions Panel */}
-          <Reveal delay={0.05} className="lg:col-span-8">
-            <div className="bg-surface border border-border rounded-[var(--radius-sm)] p-6 sm:p-8">
-              <div className="flex flex-wrap items-start justify-between gap-4 pb-6 mb-6 border-b border-border">
+          <Reveal delay={0.05} className="lg:col-span-8 h-full">
+            <div className="h-full flex flex-col justify-between bg-surface border border-border rounded-[var(--radius-sm)] p-6 sm:p-8">
+              <div>
+                <div className="flex flex-wrap items-start justify-between gap-4 pb-6 mb-6 border-b border-border">
                 <div>
                   <p className="editorial-label mb-1">GitHub</p>
                   <h3 className="font-display text-2xl sm:text-3xl text-ink">
@@ -169,6 +170,7 @@ export default function Activity() {
               {github.status === 'success' && (
                 <ContributionHeatmap contributions={github.contributions} />
               )}
+              </div>
 
               <p className="mt-6 pt-4 border-t border-border font-mono text-[11px] text-ink-muted">
                 Source: github-contributions-api.jogruber.de
@@ -177,9 +179,10 @@ export default function Activity() {
           </Reveal>
 
           {/* LeetCode Stats Panel */}
-          <Reveal delay={0.1} className="lg:col-span-4">
-            <div className="bg-surface border border-border rounded-[var(--radius-sm)] p-6 sm:p-8">
-              <div className="flex items-start justify-between gap-4 pb-6 mb-6 border-b border-border">
+          <Reveal delay={0.1} className="lg:col-span-4 h-full">
+            <div className="h-full flex flex-col justify-between bg-surface border border-border rounded-[var(--radius-sm)] p-6 sm:p-8">
+              <div>
+                <div className="flex items-start justify-between gap-4 pb-6 mb-6 border-b border-border">
                 <div>
                   <p className="editorial-label mb-1">LeetCode</p>
                   <h3 className="font-display text-2xl sm:text-3xl text-ink">
@@ -269,11 +272,14 @@ export default function Activity() {
                       barColorClass="bg-ink"
                     />
                   </div>
-
-                  <p className="mt-6 font-mono text-[11px] text-ink-muted">
-                    Source: {leetcode.stats.source}
-                  </p>
                 </div>
+              )}
+              </div>
+
+              {leetcode.status === 'success' && leetcode.stats && (
+                <p className="mt-6 pt-4 border-t border-border font-mono text-[11px] text-ink-muted">
+                  Source: {leetcode.stats.source}
+                </p>
               )}
             </div>
           </Reveal>

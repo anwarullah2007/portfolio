@@ -18,14 +18,15 @@ const heroItem = {
 };
 
 export default function Hero() {
-  const [portraitMissing, setPortraitMissing] = useState(false);
+  const [portraitError, setPortraitError] = useState(false);
+  const showPortrait = profile.portrait.available && !portraitError;
 
   return (
     <section
       aria-labelledby="hero-heading"
       className="border-b border-border bg-paper"
     >
-      <div className="editorial-container py-14 sm:py-20 lg:py-28">
+      <div className="editorial-container py-12 sm:py-16 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
           {/* Primary Editorial Column */}
           <div className="lg:col-span-7 flex flex-col">
@@ -74,7 +75,7 @@ export default function Hero() {
               initial="hidden"
               animate="visible"
               custom={0.21}
-              className="flex flex-wrap items-center gap-4 mb-12"
+              className="flex flex-wrap items-center gap-4 mb-10"
             >
               <a href="#projects" className="btn btn-primary">
                 <span>Explore my work</span>
@@ -131,11 +132,11 @@ export default function Hero() {
           >
             <figure className="m-0">
               <div className="relative aspect-[4/5] w-full bg-surface border border-border rounded-[var(--radius-sm)] overflow-hidden">
-                {!portraitMissing ? (
+                {showPortrait ? (
                   <img
                     src={profile.portrait.src}
                     alt={profile.portrait.alt}
-                    onError={() => setPortraitMissing(true)}
+                    onError={() => setPortraitError(true)}
                     className="w-full h-full object-cover object-top"
                   />
                 ) : (

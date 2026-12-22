@@ -7,6 +7,8 @@ export const profile = {
     fileName: 'Mohamed-Anwaarullah-M-Resume.pdf',
   },
   portrait: {
+    // Flip to true once the new portrait is placed at public/assets/images/profile/portrait.jpg
+    available: false,
     // Dedicated path for the upcoming new professional photograph
     src: '/assets/images/profile/portrait.jpg',
     // Preserved legacy vertical portrait for fallback until new photo is provided
