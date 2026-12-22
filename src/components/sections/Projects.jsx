@@ -1,6 +1,28 @@
+import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { projects } from '../../data/projects';
-import { Reveal } from '../ui/Reveal';
+import { EDITORIAL_EASE, Reveal } from '../ui/Reveal';
+
+const scopeListVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.035,
+    },
+  },
+};
+
+const scopeItemVariants = {
+  hidden: { opacity: 0, y: 6 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.28,
+      ease: EDITORIAL_EASE,
+    },
+  },
+};
 
 function ExternalProjectLink({ href, label }) {
   if (!href) return null;
@@ -127,19 +149,26 @@ export default function Projects() {
                 {featuredProject.features.length > 0 && (
                   <div className="lg:col-span-5 lg:border-l lg:border-border lg:pl-8 pt-6 lg:pt-0 border-t lg:border-t-0 border-border">
                     <p className="editorial-label mb-4">Implemented Scope</p>
-                    <ul className="space-y-2.5 list-none m-0 p-0">
+                    <motion.ul
+                      variants={scopeListVariants}
+                      initial="hidden"
+                      whileInView="visible"
+                      viewport={{ once: true, amount: 0.25 }}
+                      className="space-y-2.5 list-none m-0 p-0"
+                    >
                       {featuredProject.features.map((feature, index) => (
-                        <li
+                        <motion.li
                           key={feature}
+                          variants={scopeItemVariants}
                           className="flex items-baseline gap-3 text-sm text-ink"
                         >
                           <span className="font-mono text-[11px] text-accent shrink-0">
                             {String(index + 1).padStart(2, '0')}
                           </span>
                           <span>{feature}</span>
-                        </li>
+                        </motion.li>
                       ))}
-                    </ul>
+                    </motion.ul>
                   </div>
                 )}
               </div>

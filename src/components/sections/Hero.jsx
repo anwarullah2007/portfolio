@@ -4,17 +4,29 @@ import { ArrowDownRight, FileDown } from 'lucide-react';
 import { profile } from '../../data/profile';
 import { EDITORIAL_EASE } from '../ui/Reveal';
 
-const heroItem = {
-  hidden: { opacity: 0, y: 12 },
-  visible: (delay = 0) => ({
+const headlineReveal = {
+  hidden: { opacity: 0, y: 10 },
+  visible: {
     opacity: 1,
     y: 0,
     transition: {
       duration: 0.45,
-      delay,
       ease: EDITORIAL_EASE,
     },
-  }),
+  },
+};
+
+const portraitReveal = {
+  hidden: { opacity: 0, y: 12 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.5,
+      delay: 0.14,
+      ease: EDITORIAL_EASE,
+    },
+  },
 };
 
 export default function Hero() {
@@ -30,25 +42,18 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
           {/* Primary Editorial Column */}
           <div className="lg:col-span-7 flex flex-col">
-            <motion.div
-              variants={heroItem}
-              initial="hidden"
-              animate="visible"
-              custom={0}
-              className="flex items-center gap-3 mb-6"
-            >
+            <div className="flex items-center gap-3 mb-6">
               <span className="w-6 h-px bg-accent" aria-hidden="true" />
               <p className="editorial-label">
                 Aspiring Full-Stack Developer &middot; B.Tech CSE (AI &amp; DS)
               </p>
-            </motion.div>
+            </div>
 
             <motion.h1
               id="hero-heading"
-              variants={heroItem}
+              variants={headlineReveal}
               initial="hidden"
               animate="visible"
-              custom={0.07}
               className="text-5xl sm:text-6xl lg:text-[4.5rem] tracking-[-0.025em] leading-[1.03] text-ink mb-6"
             >
               {profile.name}
@@ -57,26 +62,14 @@ export default function Hero() {
               </span>
             </motion.h1>
 
-            <motion.p
-              variants={heroItem}
-              initial="hidden"
-              animate="visible"
-              custom={0.14}
-              className="text-base sm:text-lg text-ink-muted max-w-xl leading-relaxed mb-9"
-            >
+            <p className="text-base sm:text-lg text-ink-muted max-w-xl leading-relaxed mb-9">
               I&apos;m Mohamed Anwaarullah, an aspiring full-stack developer
               interested in building practical web applications and
               understanding how the pieces work together&mdash;across React
               interfaces, Node.js and Express services, and relational databases.
-            </motion.p>
+            </p>
 
-            <motion.div
-              variants={heroItem}
-              initial="hidden"
-              animate="visible"
-              custom={0.21}
-              className="flex flex-wrap items-center gap-4 mb-10"
-            >
+            <div className="flex flex-wrap items-center gap-4 mb-10">
               <a href="#projects" className="btn btn-primary">
                 <span>Explore my work</span>
                 <ArrowDownRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -97,16 +90,10 @@ export default function Hero() {
               >
                 Get in touch
               </a>
-            </motion.div>
+            </div>
 
             {/* Restrained Factual Metadata Strip */}
-            <motion.dl
-              variants={heroItem}
-              initial="hidden"
-              animate="visible"
-              custom={0.26}
-              className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-border max-w-xl"
-            >
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-border max-w-xl">
               <div>
                 <dt className="editorial-label mb-1">Education</dt>
                 <dd className="text-sm text-ink font-medium">
@@ -119,15 +106,14 @@ export default function Hero() {
                   React, Node.js, Express.js &amp; MySQL
                 </dd>
               </div>
-            </motion.dl>
+            </dl>
           </div>
 
           {/* Offset Editorial Portrait Frame */}
           <motion.div
-            variants={heroItem}
+            variants={portraitReveal}
             initial="hidden"
             animate="visible"
-            custom={0.18}
             className="lg:col-span-4 lg:col-start-9 w-full max-w-sm lg:max-w-none"
           >
             <figure className="m-0">

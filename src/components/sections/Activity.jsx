@@ -1,15 +1,19 @@
+import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { profile } from '../../data/profile';
 import { useGitHubActivity } from '../../hooks/useGitHubActivity';
 import { useLeetCodeStats } from '../../hooks/useLeetCodeStats';
 import ContributionHeatmap from '../ui/ContributionHeatmap';
-import { Reveal } from '../ui/Reveal';
+import { EDITORIAL_EASE, Reveal } from '../ui/Reveal';
 
 function DifficultyRow({ label, solved, total, barColorClass }) {
-  const hasRatio =
-    typeof solved === 'number' && typeof total === 'number' && total > 0;
-  const widthPct = hasRatio
-    ? `${Math.min(100, Math.max(2, (solved / total) * 100)).toFixed(1)}%`
+  const hasBar =
+    typeof solved === 'number' &&
+    solved > 0 &&
+    typeof total === 'number' &&
+    total > 0;
+  const widthPct = hasBar
+    ? `${Math.min(100, (solved / total) * 100).toFixed(2)}%`
     : null;
 
   return (
@@ -30,7 +34,14 @@ function DifficultyRow({ label, solved, total, barColorClass }) {
           aria-hidden="true"
           className="mt-2 h-[2px] w-full bg-border overflow-hidden"
         >
-          <div className={`h-full ${barColorClass}`} style={{ width: widthPct }} />
+          <motion.div
+            className={`h-full origin-left ${barColorClass}`}
+            style={{ width: widthPct }}
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
+          />
         </div>
       )}
     </div>

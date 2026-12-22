@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { profile } from '../../data/profile';
+import { useActiveSection } from '../../hooks/useActiveSection';
 import { EDITORIAL_EASE } from '../ui/Reveal';
 
 const NAV_LINKS = [
@@ -12,6 +13,8 @@ const NAV_LINKS = [
   { label: 'Background', href: '#background' },
   { label: 'Contact', href: '#contact' },
 ];
+
+const SECTION_IDS = NAV_LINKS.map((item) => item.href.slice(1));
 
 function LinkedInMark({ className = 'w-4 h-4' }) {
   return (
@@ -26,7 +29,9 @@ function LinkedInMark({ className = 'w-4 h-4' }) {
   );
 }
 
-export default function Navigation({ activeSection = '' }) {
+export default function Navigation({ activeSection: activeSectionProp }) {
+  const detectedSection = useActiveSection(SECTION_IDS);
+  const activeSection = activeSectionProp ?? detectedSection;
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleButtonRef = useRef(null);
 
@@ -90,12 +95,14 @@ export default function Navigation({ activeSection = '' }) {
                     }`}
                   >
                     {item.label}
-                    <span
-                      aria-hidden="true"
-                      className={`absolute left-0 right-0 -bottom-0.5 h-px bg-accent transition-transform duration-200 origin-left ${
-                        isActive ? 'scale-x-100' : 'scale-x-0'
-                      }`}
-                    />
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-underline"
+                        transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
+                        aria-hidden="true"
+                        className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-accent"
+                      />
+                    )}
                   </a>
                 </li>
               );
@@ -178,20 +185,39 @@ export default function Navigation({ activeSection = '' }) {
           >
             <div className="editorial-container py-5 flex flex-col gap-5">
               <ul className="flex flex-col divide-y divide-border list-none m-0 p-0">
-                {NAV_LINKS.map((item) => (
-                  <li key={item.href}>
-                    <a
-                      href={item.href}
-                      onClick={closeMenu}
-                      className="flex items-center justify-between py-3 text-base font-medium text-ink hover:text-accent transition-colors"
-                    >
-                      <span>{item.label}</span>
-                      <span className="font-mono text-xs text-ink-muted" aria-hidden="true">
-                        &rarr;
-                      </span>
-                    </a>
-                  </li>
-                ))}
+                {NAV_LINKS.map((item) => {
+                  const isActive = activeSection === item.href.slice(1);
+                  return (
+                    <li key={item.href}>
+                      <a
+                        href={item.href}
+                        onClick={closeMenu}
+                        aria-current={isActive ? 'location' : undefined}
+                        className={`flex items-center justify-between py-3 text-base font-medium transition-colors ${
+                          isActive
+                            ? 'text-accent'
+                            : 'text-ink hover:text-accent'
+                        }`}
+                      >
+                        <span className="inline-flex items-center gap-2.5">
+                          {isActive && (
+                            <span
+                              className="w-1.5 h-1.5 bg-accent rounded-[1px]"
+                              aria-hidden="true"
+                            />
+                          )}
+                          <span>{item.label}</span>
+                        </span>
+                        <span
+                          className="font-mono text-xs text-ink-muted"
+                          aria-hidden="true"
+                        >
+                          &rarr;
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
 
               <div className="pt-2 border-t border-border flex flex-wrap items-center gap-3">
